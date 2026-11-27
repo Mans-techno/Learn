@@ -14,7 +14,7 @@ class Video(models.Model):
     video = models.FileField()
 
     def __str__(self):
-        return self.video
+        return self.video.name
 
 
 class Courses(models.Model):
@@ -24,7 +24,7 @@ class Courses(models.Model):
     about_courses = models.TextField()
     author = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='author')
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='category')
-    video = models.ForeignKey(Video, on_delete=models.CASCADE, related_name='video')
+    video = models.ForeignKey(Video, on_delete=models.CASCADE, related_name='courses')
     status = models.CharField(max_length=20, default='pending')
     students = models.ManyToManyField(CustomUser, related_name='bought_courses', blank=True)
 

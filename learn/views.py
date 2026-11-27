@@ -8,23 +8,22 @@ from .serializers import *
 # Create your views here.
 
 
-class CategoryView(ListCreateAPIView):
+class CategoryListCreateView(ListCreateAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializers
     permission_classes = [IsTeacherOrReadOnly]
 
 
-class VideoView(ListCreateAPIView):
+class VideoListCreateView(ListCreateAPIView):
     queryset = Video.objects.all()
     serializer_class = VideoSerializers
     permission_classes = [IsTeacherOrReadOnly]
 
 
-class CoursesView(ListCreateAPIView):
+class CoursesListCreateView(ListCreateAPIView):
     queryset = Courses.objects.filter(status='approved')
     serializer_class = CoursesSerializers
     permission_classes = [IsTeacherOrReadOnly]
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
-
