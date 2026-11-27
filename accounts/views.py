@@ -10,6 +10,7 @@ from drf_spectacular.utils import extend_schema
 from drf_spectacular.types import OpenApiTypes
 from .models import CustomUser, EmailConfirmationToken
 from .serializers import RegisterSerializer, LoginSerializer, LogoutSerializer
+from .serializers import ChangePasswordSerializer
 from .helpers import send_confirmation_email
 
 
@@ -67,3 +68,19 @@ def logout_view(request):
     except TokenError:
         return Response({'error': 'invalid token'}, status=status.HTTP_400_BAD_REQUEST)
     return Response({'message': 'Loggout'})
+
+
+@extend_schema(request=ChangePasswordSerializer, responses=OpenApiTypes.OBJECT)
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def change_password_view(request):
+    serializer = ChangePasswordSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    user = request.user
+
+    if not user.check_password(serializer.validated_data['old_password']):
+        return Response({'error': 'Old password is wrong'}, status=status.HTTP_400_BAD_REQUEST)
+
+    user.set_password(serializer.validated_data['new_password'])
+    user.save()
+    return Response({'message': 'Password changed'})
