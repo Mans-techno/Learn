@@ -154,6 +154,13 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticatedOrReadOnly',
     ],
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Learn',
+    'DESCRIPTION': 'Что я делаю',
+    'VERSION': '1.0.0',
 }
 
 SIMPLE_JWT = {
