@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-re&1c=5^x8nxq9vr*hzfu5_c0nbw$@&ml@qy9=^+h7wr=v726t
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["mans.mukimov.site", "localhost", "127.0.0.1"]
 
 
 # Application definition
@@ -189,11 +189,5 @@ CACHES = {
 }
 
 
-CSRF_TRUSTED_ORIGINS = ["https://*.trycloudflare.com"]
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-
-CSRF_TRUSTED_ORIGINS = [
-    "https://*.pinggy-free.link",
-    "https://*.pinggy.net",
-]
+CSRF_TRUSTED_ORIGINS = ["https://mans.mukimov.site"]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
