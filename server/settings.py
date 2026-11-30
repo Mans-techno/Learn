@@ -181,9 +181,9 @@ SIMPLE_JWT = {
 }
 
 
-import redis
-
-r = redis.Redis(host="localhost", port=6379, decode_responses=True)
-
-r.set("greeting", "Salom!", ex=60)
-print(r.get("greeting"))
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": os.getenv("REDIS_URL", "redis://127.0.0.1:6379/1"),
+    }
+}
