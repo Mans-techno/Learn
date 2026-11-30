@@ -81,17 +81,14 @@ WSGI_APPLICATION = 'server.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'EXAM',
-        'USER': 'postgres',
-        'PASSWORD': 'am1n',
-        'HOST': 'localhost', 
-        'PORT': '5432', 
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
 if os.environ.get('POSTGRES_HOST'):
     DATABASES['default'].update({
+        'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.environ.get('POSTGRES_DB'),
         'USER': os.environ.get('POSTGRES_USER'),
         'PASSWORD': os.environ.get('POSTGRES_PASSWORD'),
@@ -188,5 +185,5 @@ import redis
 
 r = redis.Redis(host="localhost", port=6379, decode_responses=True)
 
-r.set("greeting", "Salom!", ex=60)  
-print(r.get("greeting"))           
+r.set("greeting", "Salom!", ex=60)
+print(r.get("greeting"))

@@ -20,3 +20,8 @@ class CoursesSerializers(serializers.ModelSerializer):
         fields = '__all__'
         read_only_fields = ['author', 'status', 'students']
 
+
+class CourseSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Course
+        fields = "__all__"   # или список: ["id", "title", "description", "price"]
