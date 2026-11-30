@@ -191,3 +191,9 @@ CACHES = {
 
 CSRF_TRUSTED_ORIGINS = ["https://*.trycloudflare.com"]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.pinggy-free.link",
+    "https://*.pinggy.net",
+]
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
